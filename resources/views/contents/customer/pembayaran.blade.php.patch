@@ -1,0 +1,29 @@
+<<<<<<<
+                    fetch("{{ route('pembayaran.generate_snap_token') }}", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({ product_ids: productIds })
+                    })
+=======
+                    // Get the values of alamat, jasa_ekspedisi, pesan_untuk_penjual
+                    const alamat = document.getElementById('alamat').value;
+                    const jasaEkspedisi = document.getElementById('jasa_ekspedisi').value;
+                    const pesanUntukPenjual = document.getElementById('pesan_untuk_penjual').value;
+
+                    fetch("{{ route('pembayaran.generate_snap_token') }}", {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        },
+                        body: JSON.stringify({ 
+                            product_ids: productIds,
+                            alamat: alamat,
+                            jasa_ekspedisi: jasaEkspedisi,
+                            pesan_untuk_penjual: pesanUntukPenjual
+                        })
+                    })
+>>>>>>>
